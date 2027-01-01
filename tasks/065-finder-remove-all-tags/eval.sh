@@ -2,7 +2,7 @@
 set -uo pipefail
 F="$HOME/Desktop/kinbench/065-tagged.txt"
 [[ -f "$F" ]] || { echo "FAIL: $F missing"; exit 1; }
-TAGS_XML="$(xattr -p com.apple.metadata:_kMDItemUserTags "$F" 2>/dev/null \
+TAGS_XML="$(xattr -px com.apple.metadata:_kMDItemUserTags "$F" 2>/dev/null \
   | xxd -r -p \
   | plutil -convert xml1 -o - - 2>/dev/null || true)"
 echo "tags xml: $(printf '%.300s' "$TAGS_XML")"
